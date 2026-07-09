@@ -26,6 +26,7 @@ SECRET_KEY = 'django-insecure-#0hurlzkeqxczhvuck5xj_kz2_x4jki9vo5l3f30!wtn+)!xgo
 DEBUG = True
 
 ALLOWED_HOSTS = []
+AUTH_USER_MODEL = 'users.User'
 
 
 # Application definition
