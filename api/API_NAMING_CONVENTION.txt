@@ -1,0 +1,64 @@
+API Naming Convention (PhiMart)
+===============================
+
+Base Structure
+--------------
+1. Keep API versioned at the root level:
+   /api/v1/
+
+2. Use plural nouns for resource collections:
+   /products/
+   /categories/
+
+3. Keep resource names lowercase and hyphen-free unless truly needed.
+   Prefer:
+   products, categories
+   Avoid:
+   Products, product-list, category_items
+
+4. For list/create use collection endpoint:
+   GET    /api/v1/products/
+   POST   /api/v1/products/
+
+5. For detail/update/delete use item endpoint with ID:
+   GET    /api/v1/products/{id}/
+   PUT    /api/v1/products/{id}/
+   PATCH  /api/v1/products/{id}/
+   DELETE /api/v1/products/{id}/
+
+URL Naming in Django
+--------------------
+1. URL pattern names should be consistent and action-neutral:
+   product-list
+   product-detail
+   category-list
+   category-detail
+
+2. Keep app URL modules resource-focused:
+   product_urls.py
+   category_urls.py
+
+3. Main API router file should only aggregate app routes:
+   api/urls.py includes products/ and categories/
+
+View/Function Naming
+--------------------
+Prefer descriptive names by action + resource:
+   list_products
+   retrieve_product
+   list_categories
+
+If using DRF ViewSets in future, prefer:
+   ProductViewSet
+   CategoryViewSet
+
+Current Project Mapping
+-----------------------
+Existing base:
+   /api/v1/
+
+Existing resources:
+   /api/v1/products/
+   /api/v1/categories/
+
+This structure is aligned with the convention above.
