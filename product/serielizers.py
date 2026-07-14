@@ -68,6 +68,11 @@ class ProductSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError('price could not be negative')
         return price
     
+    # def create(self, validated_data):
+    #     product = Product(**validated_data)
+    #     product.other = 1
+    #     product.save()
+    #     return product
     
     # def validate(self, attrs):
     #     if attrs['password1'] != attrs['password2']:

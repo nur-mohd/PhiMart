@@ -23,7 +23,7 @@ def view_products(request):
         serializer = ProductSerializer(
             data=request.data) #DE-serializer
         serializer.is_valid(raise_exception=True)
-        print(serializer.validated_data)
+        # print(serializer.validated_data)
         serializer.save()
         return Response(serializer.data, status=status.HTTP_201_CREATED)
 
@@ -37,11 +37,24 @@ def view_products(request):
         
         
 
-@api_view()
-def view_specific_product(request, id):   
-       product = get_object_or_404(Product, pk=id)
-       serializer = ProductSerializer(product)
-       return Response(serializer.data)
+@api_view(['GET', 'PUT', 'DELETE'])
+def view_specific_product(request, id):
+    if request.method == 'GET': 
+        product = get_object_or_404(Product, pk=id)
+        serializer = ProductSerializer(product)
+        return Response(serializer.data)
+    
+    if request.method == 'PUT':
+        product = get_object_or_404(Product, pk=id)
+        serializer = ProductSerializer(product, data=request.data)
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response(serializer.data)
+    
+    if request.method == 'DELETE':
+        product = get_object_or_404(Product, pk=id)
+        product.delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
     
     
 @api_view()
