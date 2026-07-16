@@ -7,25 +7,11 @@ from rest_framework import status
 from product.serielizers import ProductSerializer, CategorySerializer
 from django.db.models import Count
 from rest_framework.views import APIView
+from rest_framework.mixins import ListModelMixin, CreateModelMixin
+from rest_framework.generics import ListCreateAPIView
 
 # Create your views here.
-
-@api_view(['GET', 'POST'])
-def view_products(request):
-    if request.method == 'GET':
-        products = Product.objects.select_related('category').all()
-        serializer = ProductSerializer(
-            products, many=True)
-        return Response(serializer.data)
-    
-    if request.method == 'POST':
-        serializer = ProductSerializer(
-            data=request.data) #DE-serializer
-        serializer.is_valid(raise_exception=True)
-        serializer.save()
-        return Response(serializer.data, status=status.HTTP_201_CREATED)
-            
-        
+                   
 class ViewProducts(APIView):
     def get(self, request):
         products = Product.objects.select_related('category').all()
@@ -39,27 +25,20 @@ class ViewProducts(APIView):
         serializer.is_valid(raise_exception=True)
         serializer.save()
         return Response(serializer.data, status=status.HTTP_201_CREATED)
+
+    
+class ProductList(ListCreateAPIView):
+    queryset = Product.objects.select_related('category').all()
+    serializer_class = ProductSerializer
+    
+    # def get_queryset(self):
+    #     return Product.objects.select_related('category').all()
+    
+    # def get_serializer_class(self):
+    #     return ProductSerializer
         
-
-@api_view(['GET', 'PUT', 'DELETE'])
-def view_specific_product(request, id):
-    if request.method == 'GET': 
-        product = get_object_or_404(Product, pk=id)
-        serializer = ProductSerializer(product)
-        return Response(serializer.data)
-    
-    if request.method == 'PUT':
-        product = get_object_or_404(Product, pk=id)
-        serializer = ProductSerializer(product, data=request.data)
-        serializer.is_valid(raise_exception=True)
-        serializer.save()
-        return Response(serializer.data)
-    
-    if request.method == 'DELETE':
-        product = get_object_or_404(Product, pk=id)
-        product.delete()
-        return Response(status=status.HTTP_204_NO_CONTENT)
-
+    # def get_serializer_context(self):
+    #     return {'request': self.request}
 
 class ViewSpecificProduct(APIView):
     def get(self, request, id):
@@ -80,12 +59,6 @@ class ViewSpecificProduct(APIView):
         return Response(status=status.HTTP_204_NO_CONTENT)
         
     
-@api_view()
-def view_categories(request):
-    categories = Category.objects.annotate(
-        product_count=Count('products')).all()
-    serializer = CategorySerializer(categories, many=True)
-    return Response(serializer.data)
 
 class ViewCategories(APIView):
     def get(self, request):
@@ -99,13 +72,6 @@ class ViewCategories(APIView):
         serializer.is_valid(raise_exception=True)
         serializer.save()
         return Response(serializer.data, status=status.HTTP_201_CREATED)
-
-
-@api_view()
-def view_specific_category(request, pk):
-    category = get_object_or_404(Category, pk=pk)
-    serializer = CategorySerializer(category)
-    return Response(serializer.data)
 
 
 class ViewSpecificCategory(APIView):
