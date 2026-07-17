@@ -42,6 +42,13 @@ class AddCartItemSerializer(serializers.ModelSerializer):
                 f"Product with id {value} does not exists")
         return value
 
+
+class UpdateCartItemSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = CartItem
+        fields = ['quantity']
+
+
 class CartItemSerializer(serializers.ModelSerializer):
     product = SimpleProductSerializer()
     total_price = serializers.SerializerMethodField(
