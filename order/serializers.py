@@ -14,24 +14,17 @@ class CartItemSerializer(serializers.ModelSerializer):
     product = SimpleProductSerializer()
     total_price = serializers.SerializerMethodField(
         method_name='get_total_price')
-    # product = ProductSerializer()
-    # product_price = serializers.SerializerMethodField(
-    #     method_name='get_product_price')
     
     class Meta:     
         model = CartItem
         fields = ['id', 'product', 'quantity', 'product', 'total_price']
-        # fields = ['id', 'product', 'quantity', 'product_price']
-        
-    # def get_product_price(self, cart_item):
-    #     return cart_item.product.price
     
     def get_total_price(self, cart_item: CartItem):
         return cart_item.quantity * cart_item.product.price
     
 
 class CartSerializer(serializers.ModelSerializer):
-    items = CartItemSerializer(many=True)
+    items = CartItemSerializer(many=True, read_only=True)
     total_price = serializers.SerializerMethodField(
         method_name='get_total_price')
     class Meta:
