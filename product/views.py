@@ -1,7 +1,7 @@
 from rest_framework.response import Response
 from product.models import Product, Category, Review
 from rest_framework import status
-from product.serielizers import ProductSerializer, CategorySerializer, ReviewSerializer
+from product.serializers import ProductSerializer, CategorySerializer, ReviewSerializer
 from django.db.models import Count
 from rest_framework.viewsets import ModelViewSet
 from django_filters.rest_framework import DjangoFilterBackend
