@@ -8,8 +8,8 @@ from django_filters.rest_framework import DjangoFilterBackend
 from product.filters import PrductFilter
 from rest_framework.filters import SearchFilter, OrderingFilter
 from product.paginations import DefaultPagination
-from api.permissions import IsAdminOrReadOnly, FullDjangoModelPermission
-from rest_framework.permissions import DjangoModelPermissions, DjangoModelPermissionsOrAnonReadOnly
+from api.permissions import IsAdminOrReadOnly
+from product.permissions import IsReviewAuthorOrReadOnly
 
 
 
@@ -24,9 +24,7 @@ class ProductViewSet(ModelViewSet):
     search_fields = ['name', 'description']
     ordering_fields = ['price', 'updated_at']
     permission_classes = [IsAdminOrReadOnly]
-    # permission_classes = [DjangoModelPermissions]
-    # permission_classes = [FullDjangoModelPermission]
-    # permission_classes = [DjangoModelPermissionsOrAnonReadOnly]
+   
     
    
     def destroy(self, request, *args, **kwargs):
@@ -47,9 +45,16 @@ class CategoryViewSet(ModelViewSet):
 
 class ReviewViewSet(ModelViewSet):
     serializer_class = ReviewSerializer
+    permission_classes = [IsReviewAuthorOrReadOnly]
+    
+    def perform_create(self, serializer):
+        serializer.save(user=self.request.user)
     
     def get_queryset(self):
         return Review.objects.filter(product_id=self.kwargs['product_pk'])
+    
+    def perform_update(self, serializer):
+        serializer.save(user=self.request.user)
     
     def get_serializer_context(self):
         return {'product_id': self.kwargs['product_pk']}
