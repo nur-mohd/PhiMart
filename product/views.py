@@ -24,7 +24,7 @@ class ProductViewSet(ModelViewSet):
      - Support searching by name, description, and category
      - Support ordering by price and updated_at
     """
-    queryset = Product.objects.all()
+    # queryset = Product.objects.all()
     serializer_class = ProductSerializer
     filter_backends = [DjangoFilterBackend, SearchFilter, OrderingFilter]
     filterset_class = PrductFilter
@@ -32,6 +32,10 @@ class ProductViewSet(ModelViewSet):
     search_fields = ['name', 'description']
     ordering_fields = ['price', 'updated_at']
     permission_classes = [IsAdminOrReadOnly]
+    
+    
+    def get_queryset(self):
+        return Product.objects.prefetch_related('images').all()
     
     
     @swagger_auto_schema(
@@ -89,5 +93,3 @@ class ReviewViewSet(ModelViewSet):
     
     def get_serializer_context(self):
         return {'product_id': self.kwargs.get('product_pk')}
-    
-    
