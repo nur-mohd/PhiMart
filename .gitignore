@@ -1,4 +1,5 @@
 __pycache__/
+*.pyc
 token.json
 db.sqlite3
 .phi_env
